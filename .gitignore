@@ -1,0 +1,20 @@
+# Godot 4+ specific
+.godot/
+
+# Imported assets (Godot reimports these)
+*.import
+
+# Export templates
+export_presets.cfg
+
+# Mono-specific (if not using C#)
+.mono/
+
+# Windows thumbnail cache
+Thumbs.db
+
+# macOS
+.DS_Store
+
+# User-specific configurations
+override.cfg

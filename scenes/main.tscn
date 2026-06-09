@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://codexmaioa178"]
+
+[ext_resource type="Script" uid="uid://6f83xftrbojl" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://n7r3khgtjej1" path="res://scripts/enemy.gd" id="2_enemy"]
+[ext_resource type="Texture2D" uid="uid://depx7im4fkb00" path="res://assets/background.png" id="3_background"]
+[ext_resource type="Texture2D" uid="uid://s7fllvmwiw4h" path="res://assets/player/idle.png" id="4_player_idle"]
+[ext_resource type="Texture2D" uid="uid://yhpish5v8uyr" path="res://assets/platform.png" id="5_platform"]
+[ext_resource type="Script" path="res://scripts/vfx/flowing_water_floor.gd" id="6_water_floor"]
+[ext_resource type="Script" path="res://scripts/vfx/water_reflection_layer.gd" id="7_water_reflection"]
+
+[node name="Main" type="Node2D" unique_id=399707579]
+position = Vector2(-1.333, 6.667)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1405812497]
+z_index = -100
+position = Vector2(640, 360)
+scale = Vector2(0.765, 0.765)
+texture = ExtResource("3_background")
+
+[node name="FlowingWaterFloor" type="ColorRect" parent="."]
+z_index = -90
+offset_top = 504.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(1, 1, 1, 1)
+script = ExtResource("6_water_floor")
+flow_speed = 0.05
+wave_speed = 0.75
+wave_strength = 0.006
+highlight_strength = 1.65
+edge_glow_strength = 1.85
+alpha = 0.94
+
+[node name="WaterReflectionLayer" type="Node2D" parent="."]
+z_index = -70
+script = ExtResource("7_water_reflection")
+water_floor_path = NodePath("../FlowingWaterFloor")
+actor_sprite_paths = Array[NodePath]([NodePath("../Player/Sprite2D"), NodePath("../Enemy/Sprite2D")])
+reflection_alpha = 0.68
+reflection_tint = Color(0.5, 0.015, 0.025, 1)
+vertical_compress = 0.9
+ripple_amount = 0.8
+ripple_speed = 1.4
+jump_depth_multiplier = 0.9
+
+[node name="LeftPlatform" type="Sprite2D" parent="." unique_id=2082794245]
+z_index = -10
+position = Vector2(160, 350)
+scale = Vector2(0.35, 0.35)
+centered = false
+texture = ExtResource("5_platform")
+
+[node name="RightPlatform" type="Sprite2D" parent="." unique_id=1064679510]
+z_index = -10
+position = Vector2(760, 350)
+scale = Vector2(0.35, 0.35)
+centered = false
+texture = ExtResource("5_platform")
+
+[node name="Title" type="Label" parent="." unique_id=37599216]
+offset_left = 32.0
+offset_top = 26.667
+offset_right = 704.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 37
+text = "A/D run, A/D+J heavy attack, J attack, W/K jump, Space dash, dash+J uppercut"
+
+[node name="Player" type="ColorRect" parent="." unique_id=1796036864]
+offset_left = 300.0
+offset_top = 424.0
+offset_right = 380.0
+offset_bottom = 504.0
+color = Color(0.19, 0.52, 1, 1)
+script = ExtResource("1_player")
+metadata/_edit_use_anchors_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=2042546884]
+position = Vector2(-44.97, -72.36)
+scale = Vector2(0.293, 0.293)
+texture = ExtResource("4_player_idle")
+
+[node name="Enemy" type="ColorRect" parent="." unique_id=277072632]
+offset_left = 410.0
+offset_top = 424.0
+offset_right = 490.0
+offset_bottom = 504.0
+color = Color(0.95, 0.12, 0.12, 0)
+script = ExtResource("2_enemy")
+max_health = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy" unique_id=2142446137]
+position = Vector2(-32.45, -81.46)
+scale = Vector2(0.207, 0.207)
+
+[node name="PlayerHealth" type="Label" parent="." unique_id=1553406883]
+offset_left = 32.0
+offset_top = 106.667
+offset_right = 320.0
+offset_bottom = 146.667
+theme_override_font_sizes/font_size = 27
+text = "Blue HP: 100 / 100"
+
+[node name="EnemyHealth" type="Label" parent="." unique_id=1149618534]
+offset_left = 32.0
+offset_top = 149.333
+offset_right = 373.333
+offset_bottom = 189.333
+theme_override_font_sizes/font_size = 27
+text = "Red Enemy HP: 1000 / 1000"
